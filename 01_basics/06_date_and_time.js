@@ -1,0 +1,10 @@
+//*********************************Date & time**************************//
+let myDate = new Date()
+console.log(myDate.toString()) 
+console.log(myDate.toISOString()) 
+console.log(myDate.toJSON()) 
+console.log(myDate.toLocaleDateString()) 
+console.log(myDate.toLocaleTimeString()) 
+// (year, month(starts from 0), date, time(minutes, seconds))
+let myCreatedDate = new Date(2025, 4, 10, 10, 30, 0)
+console.log(myCreatedDate.toDateString())
