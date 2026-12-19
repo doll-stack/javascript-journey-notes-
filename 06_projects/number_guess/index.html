@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>BMI Calculator</title>
+</head>
+
+<body>
+    <div class="heading">
+        <h1>Number guessing game</h1>
+    </div>
+    <div class="game">
+        <p style="font-size: 20px;">Try and guess a random number between 1 to 100.</p>
+        <br>
+        <p style="font-size: 20px;">You have 10 attempts to guess the number.</p>
+        <br>
+        <form class="form">
+            <div class="start">
+                <h2 style="font-size: 50px;">Guess a number</h2>
+            </div>
+            <br>
+            <p class="input"><input type="text" id="guessField"></p>
+            <br>
+            <input type="summit" id="subt" value="Submit guess" class="guessSubmit">
+            <br>
+        </form>
+        <div style="font-size: 20px; font-weight: bolder;" class="resultParas">
+            <p>Pervious Guesses: <span class="guesses"></span> </p>
+            <br>
+            <p>Guesses Remaining: <span class="lastResult"></span>10</p>
+            <p class="loeOrHi"></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+*{
+    /* background-color: #212121; */
+    padding: 0px;
+    margin: 0px;
+    color: #fff
+}
+
+.heading{
+    background-color: black;
+    display: flex;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-top: 10%;
+
+    
+}
+
+.game{
+    padding-top: 10px;
+    color: white;
+    height: 500px;
+    width: 450px;
+    margin-left: 550px;
+    background-color: grey;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+    row-gap: 10px;
+}
+#guessField{
+    color:black;
+}
+.guessSubmit{
+    margin-left: 120px;
+    width: 90px;
+    background-color: #212121;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10%;
+
+}
+.input{
+    margin-left: 90px;
+}
