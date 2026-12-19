@@ -1,0 +1,52 @@
+*{
+    font-style: italic;
+    padding: 0;
+    margin: 0;
+}
+.heading{
+    text-align: center;
+    padding-top: 80px;
+    font-weight: bolder;
+}
+.parent{
+    text-align: center;
+    width: auto;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+}
+.button{
+    height: 100px;
+    width: 100px;
+    margin: 5px;
+    
+}
+#grey{
+    background-color: grey;
+    border: 2px solid black;
+}
+#white{
+    background-color: white;
+    border: 2px solid black;
+}
+#blue{
+    background-color: blue;
+    border: 2px solid black;
+}
+#yellow{
+    background-color: yellow;
+    border: 2px solid black;
+}
+.second{
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-left: 600px;
+    width:300px;
+    height: auto;
+}
