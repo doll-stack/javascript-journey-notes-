@@ -10,7 +10,7 @@
 
 <body>
     <div class="heading">
-        <h1>Number guessing game</h1>
+        <h1 style="color: black;">Number guessing game</h1>
     </div>
     <div class="game">
         <p style="font-size: 20px;">Try and guess a random number between 1 to 100.</p>
@@ -24,14 +24,15 @@
             <br>
             <p class="input"><input type="text" id="guessField"></p>
             <br>
-            <input type="summit" id="subt" value="Submit guess" class="guessSubmit">
+            <button id="subt" value="Submit guess" class="guessSubmit">Submit</button>
             <br>
         </form>
         <div style="font-size: 20px; font-weight: bolder;" class="resultParas">
             <p>Pervious Guesses: <span class="guesses"></span> </p>
             <br>
-            <p>Guesses Remaining: <span class="lastResult"></span>10</p>
-            <p class="loeOrHi"></p>
+            <p>Guesses Remaining: <span class="lastResult"></span></p>
+            <br>
+            <p class="lowOrHi"></p>
         </div>
     </div>
     

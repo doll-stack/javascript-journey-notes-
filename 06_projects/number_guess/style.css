@@ -1,12 +1,12 @@
 *{
-    /* background-color: #212121; */
+    background-color: #a3a0a0bb;
     padding: 0px;
     margin: 0px;
-    color: #fff
+    color: black
 }
 
 .heading{
-    background-color: black;
+    background-color: #a3a0a0bb;
     display: flex;
     text-align: center;
     align-items: center;
@@ -14,8 +14,6 @@
     margin-left: 10px;
     margin-right: 10px;
     margin-top: 10%;
-
-    
 }
 
 .game{
@@ -36,6 +34,7 @@
 }
 .guessSubmit{
     margin-left: 120px;
+    color: #fff;
     width: 90px;
     background-color: #212121;
     display: flex;
