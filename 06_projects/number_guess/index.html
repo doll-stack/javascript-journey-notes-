@@ -3,40 +3,45 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <link rel="stylesheet" href="style.css">
-    <title>BMI Calculator</title>
+    <title>Number Guessing Game</title>
 </head>
 
 <body>
-    <div class="heading">
-        <h1 style="color: black;">Number guessing game</h1>
-    </div>
-    <div class="game">
-        <p style="font-size: 20px;">Try and guess a random number between 1 to 100.</p>
-        <br>
-        <p style="font-size: 20px;">You have 10 attempts to guess the number.</p>
-        <br>
+    <header class="heading">
+        <h1>Number guessing game</h1>
+    </header>
+
+    <main class="game">
+        <div class="instructions">
+            <p>Try and guess a random number between 1 to 100.</p>
+            <p>You have 10 attempts to guess the number.</p>
+        </div>
+
         <form class="form">
             <div class="start">
-                <h2 style="font-size: 50px;">Guess a number</h2>
+                <label for="guessField">
+                    <h2>Guess a number</h2>
+                </label>
             </div>
-            <br>
-            <p class="input"><input type="text" id="guessField"></p>
-            <br>
-            <button id="subt" value="Submit guess" class="guessSubmit">Submit</button>
-            <br>
+
+            <div class="controls">
+                <p class="input">
+                    <input type="text" id="guessField" inputmode="numeric" autocomplete="off" placeholder="1 - 100">
+                </p>
+                <button type="submit" id="subt" value="Submit guess" class="guessSubmit">Submit</button>
+            </div>
         </form>
-        <div style="font-size: 20px; font-weight: bolder;" class="resultParas">
-            <p>Pervious Guesses: <span class="guesses"></span> </p>
-            <br>
+
+        <div class="resultParas">
+            <p>Previous Guesses: <span class="guesses"></span></p>
             <p>Guesses Remaining: <span class="lastResult"></span></p>
-            <br>
-            <p class="lowOrHi"></p>
+            <div class="lowOrHi"></div>
         </div>
-    </div>
-    
-    <script src="script.js"></script>
+    </main>
+
+        <script src="script.js"></script>
 </body>
 
 </html>
