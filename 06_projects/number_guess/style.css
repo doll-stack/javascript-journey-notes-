@@ -1,11 +1,26 @@
+* {
+    font-family: "Shantell Sans";
+}
+
 :root {
-    --target-size: 2.75rem;
-    --page-bg: #b8b8b8;
-    --card-bg: #525252;
-    --accent-bg: #212121;
-    --accent-hover: #363636;
-    --text-dark: #111111;
-    --text-light: #ffffff;
+    --target-size: 2.85rem;
+    --font-display: "Fredoka", "Trebuchet MS", "Segoe UI", sans-serif;
+    --font-body: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --bg-deep: #15193b;
+    --card-bg: rgba(19, 23, 52, 0.86);
+    --card-border: rgba(255, 255, 255, 0.16);
+    --panel-bg: rgba(255, 255, 255, 0.06);
+    --panel-border: rgba(255, 255, 255, 0.12);
+    --text-primary: #f8fafc;
+    --text-muted: #cbd5e1;
+    --text-dark: #1e1b4b;
+    --accent-gold: #ffd166;
+    --accent-cyan: #7dd3fc;
+    --accent-violet: #6d28d9;
+    --accent-magenta: #be185d;
+    --accent-emerald: #047857;
+    --accent-teal: #0e7490;
+    --focus-ring: #ffd166;
 }
 
 @media (pointer: coarse) {
@@ -33,9 +48,14 @@ body {
     padding-right: max(1rem, env(safe-area-inset-right, 0px));
     padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
     padding-left: max(1rem, env(safe-area-inset-left, 0px));
-    background-color: var(--page-bg);
-    color: var(--text-dark);
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--bg-deep);
+    background-image:
+        radial-gradient(circle at 15% 20%, rgba(190, 24, 93, 0.42), transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(14, 116, 144, 0.45), transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(109, 40, 217, 0.48), transparent 50%),
+        linear-gradient(135deg, #111536 0%, #2a1758 50%, #0d3c55 100%);
+    color: var(--text-primary);
+    font-family: var(--font-body);
     line-height: 1.5;
     overflow-wrap: break-word;
 }
@@ -46,33 +66,46 @@ body {
 }
 
 .heading h1 {
-    font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem);
-    line-height: 1.2;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2rem, 1.3rem + 3vw, 3.1rem);
+    line-height: 1.15;
+    letter-spacing: 0.015em;
     text-wrap: balance;
-    color: var(--text-dark);
+    color: var(--text-primary);
+    background: linear-gradient(90deg, #ffd166 0%, #ff99c8 50%, #7dd3fc 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
 }
 
 .game {
     container: game / inline-size;
     inline-size: min(100%, 34rem);
-    padding: clamp(1.25rem, 4vw, 2.25rem);
+    padding: clamp(1.5rem, 4.5vw, 2.5rem);
     background-color: var(--card-bg);
-    color: var(--text-light);
-    border-radius: 0.75rem;
-    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(14px);
+    color: var(--text-primary);
+    border: 1px solid var(--card-border);
+    border-radius: 1.25rem;
+    box-shadow:
+        0 1.25rem 3rem rgba(5, 8, 25, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
     display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: clamp(1rem, 3vw, 1.5rem);
+    gap: clamp(1.1rem, 3vw, 1.65rem);
 }
 
 .instructions {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.35rem;
     max-inline-size: 42ch;
-    font-size: clamp(0.95rem, 0.9rem + 0.35vw, 1.125rem);
+    font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.075rem);
+    color: var(--text-muted);
     text-wrap: pretty;
 }
 
@@ -85,8 +118,11 @@ body {
 }
 
 .start h2 {
-    font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.55rem, 1.15rem + 2vw, 2.35rem);
     line-height: 1.2;
+    color: var(--accent-gold);
     text-wrap: balance;
 }
 
@@ -107,46 +143,70 @@ body {
 #guessField {
     inline-size: 100%;
     min-block-size: var(--target-size);
-    padding: 0.6rem 0.9rem;
-    font-size: 1.125rem;
+    padding: 0.65rem 1rem;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
     text-align: center;
+    letter-spacing: 0.04em;
     color: var(--text-dark);
-    background-color: var(--text-light);
-    border: 2px solid var(--accent-bg);
-    border-radius: 0.5rem;
+    background-color: #f8fafc;
+    border: 2px solid #94a3b8;
+    border-radius: 0.75rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#guessField::placeholder {
+    color: #64748b;
+    font-weight: 500;
+}
+
+#guessField:focus {
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.35);
 }
 
 #guessField:focus-visible,
 .guessSubmit:focus-visible,
 #newGame:focus-visible {
-    outline: 3px solid #ffd54f;
+    outline: 3px solid var(--focus-ring);
     outline-offset: 2px;
 }
 
 #guessField:disabled {
-    opacity: 0.65;
+    opacity: 0.55;
     cursor: not-allowed;
 }
 
 .guessSubmit {
     inline-size: 100%;
     min-block-size: var(--target-size);
-    padding: 0.65rem 1.25rem;
-    font-size: 1rem;
+    padding: 0.65rem 1.4rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
     font-weight: 600;
-    color: var(--text-light);
-    background-color: var(--accent-bg);
-    border: none;
-    border-radius: 0.5rem;
+    letter-spacing: 0.02em;
+    color: #ffffff;
+    background-color: var(--accent-violet);
+    background-image: linear-gradient(135deg, var(--accent-violet) 0%, var(--accent-magenta) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.4rem 1.1rem rgba(190, 24, 93, 0.38);
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 150ms ease;
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 }
 
 .guessSubmit:hover {
-    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 0.55rem 1.35rem rgba(190, 24, 93, 0.5);
+}
+
+.guessSubmit:active {
+    transform: translateY(0);
 }
 
 @container game (inline-size > 24rem) {
@@ -163,28 +223,50 @@ body {
     .guessSubmit {
         inline-size: auto;
         flex: 0 0 auto;
-        min-inline-size: 7rem;
+        min-inline-size: 7.5rem;
     }
 }
 
 .resultParas {
     inline-size: 100%;
+    padding: clamp(0.9rem, 3vw, 1.2rem);
+    background-color: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 0.9rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.65rem;
-    font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.125rem);
+    font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.075rem);
     font-weight: 600;
 }
 
 .guesses {
     overflow-wrap: break-word;
-    font-weight: 400;
+    color: var(--accent-cyan);
+    font-weight: 600;
+}
+
+.lastResult {
+    display: inline-block;
+    padding: 0.1rem 0.65rem;
+    border-radius: 999px;
+    background-color: rgba(255, 209, 102, 0.18);
+    color: var(--accent-gold);
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.lastResult:empty {
+    display: none;
 }
 
 .lowOrHi h2 {
-    font-size: clamp(1.1rem, 1rem + 0.8vw, 1.4rem);
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.45rem);
+    font-weight: 600;
     line-height: 1.3;
+    color: #fde68a;
     text-wrap: balance;
 }
 
@@ -192,6 +274,7 @@ body {
     inline-size: 100%;
     display: flex;
     justify-content: center;
+    margin-block-start: 0.25rem;
 }
 
 #newGame {
@@ -199,16 +282,54 @@ body {
     align-items: center;
     justify-content: center;
     min-block-size: var(--target-size);
-    padding: 0.65rem 1.5rem;
-    font-size: 1rem;
+    padding: 0.65rem 1.6rem;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
     font-weight: 600;
-    color: var(--text-light);
-    background-color: var(--accent-bg);
-    border-radius: 0.5rem;
+    color: #ffffff;
+    background-color: var(--accent-emerald);
+    background-image: linear-gradient(135deg, var(--accent-emerald) 0%, var(--accent-teal) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0.75rem;
+    box-shadow: 0 0.4rem 1.1rem rgba(14, 116, 144, 0.38);
     cursor: pointer;
-    transition: background-color 150ms ease;
+    transition: transform 150ms ease, box-shadow 150ms ease, filter 150ms ease;
 }
 
 #newGame:hover {
-    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+    box-shadow: 0 0.55rem 1.35rem rgba(14, 116, 144, 0.5);
+}
+
+#newGame:active {
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #guessField,
+    .guessSubmit,
+    #newGame {
+        transition: none;
+    }
+
+    .guessSubmit:hover,
+    #newGame:hover {
+        transform: none;
+    }
+}
+
+@media (forced-colors: active) {
+    .heading h1 {
+        -webkit-text-fill-color: CanvasText;
+        background: none;
+        filter: none;
+    }
+
+    .game,
+    .resultParas,
+    .guessSubmit,
+    #newGame {
+        border: 2px solid CanvasText;
+    }
 }
